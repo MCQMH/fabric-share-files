@@ -39,12 +39,14 @@ public final class Approval {
         String key = key(id, who);
         STATES.put(key, State.ALLOWED);
         STAMP.remove(key);
+        Pending.remove(id, who);
     }
 
     public static void deny(long id, String who) {
         String key = key(id, who);
         STATES.put(key, State.DENIED);
         STAMP.remove(key);
+        Pending.remove(id, who);
     }
 
     public static boolean expired(long id, String who, long millis) {
@@ -56,10 +58,12 @@ public final class Approval {
         String prefix = id + "|";
         STATES.entrySet().removeIf(entry -> entry.getKey().startsWith(prefix));
         STAMP.entrySet().removeIf(entry -> entry.getKey().startsWith(prefix));
+        Pending.clear(id);
     }
 
     public static void clear(long id, String who) {
         STATES.remove(key(id, who));
         STAMP.remove(key(id, who));
+        Pending.remove(id, who);
     }
 }

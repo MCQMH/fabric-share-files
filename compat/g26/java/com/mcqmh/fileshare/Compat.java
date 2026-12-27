@@ -8,10 +8,12 @@ import java.util.Collection;
 import java.util.List;
 import net.fabricmc.fabric.api.client.command.v2.ClientCommands;
 import net.fabricmc.fabric.api.client.command.v2.FabricClientCommandSource;
+import net.minecraft.client.Minecraft;
 import net.minecraft.client.multiplayer.ClientPacketListener;
 import net.minecraft.client.multiplayer.PlayerInfo;
 import net.minecraft.client.multiplayer.ServerData;
 import net.minecraft.client.player.LocalPlayer;
+import com.mcqmh.fileshare.ui.FileShareScreen;
 import net.minecraft.network.chat.ClickEvent;
 import net.minecraft.network.chat.Component;
 import net.minecraft.network.chat.HoverEvent;
@@ -70,5 +72,11 @@ public final class Compat {
 
     public static HoverEvent tip(Component text) {
         return new HoverEvent.ShowText(text);
+    }
+
+    public static void openUiScreen() {
+        com.mcqmh.fileshare.ui.FileShareUi.reset();
+        Minecraft mc = Minecraft.getInstance();
+        mc.execute(() -> mc.setScreenAndShow(new FileShareScreen()));
     }
 }

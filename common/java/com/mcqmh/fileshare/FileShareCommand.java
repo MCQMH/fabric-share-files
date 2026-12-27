@@ -44,6 +44,7 @@ public final class FileShareCommand {
                                 .executes(context -> setIp(context, StringArgumentType.getString(context, "address")))))
                 .then(Compat.lit("status").executes(FileShareCommand::status))
                 .then(Compat.lit("list").executes(FileShareCommand::list))
+                .then(Compat.lit("ui").executes(FileShareCommand::openUi))
                 .then(Compat.lit("deny")
                         .then(Compat.arg("player", StringArgumentType.word())
                                 .then(Compat.arg("file", StringArgumentType.greedyString())
@@ -144,6 +145,11 @@ public final class FileShareCommand {
         } catch (Throwable ignored) {
         }
         return list;
+    }
+
+    private static int openUi(CommandContext<FabricClientCommandSource> context) {
+        Compat.openUiScreen();
+        return 1;
     }
 
     private static int share(CommandContext<FabricClientCommandSource> context) {

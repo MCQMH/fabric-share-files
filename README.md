@@ -1,4 +1,4 @@
-# FileShare
+# Share Files
 
 Share a file with the player you are playing with by sending a share code in chat.
 
@@ -6,10 +6,10 @@ Share a file with the player you are playing with by sending a share code in cha
 
 | Jar | Minecraft | Fabric API |
 | --- | --- | --- |
-| `fileshare-1.0.3+26.1.jar` | 26.1, 26.1.1, 26.1.2 | 0.144.0+ |
-| `fileshare-1.0.3+26.2.jar` | 26.2 | 0.152.1+ |
-| `fileshare-1.0.3+26.3.jar` | 26.3 | 0.160.5+ |
-| `fileshare-1.0.3+26.4.jar` | 26.4, 26.4.1 | 0.169.5+ |
+| `fileshare-1.1.0-Alpha1+26.1.jar` | 26.1, 26.1.1, 26.1.2 | 0.144.0+ |
+| `fileshare-1.1.0-Alpha1+26.2.jar` | 26.2 | 0.152.1+ |
+| `fileshare-1.1.0-Alpha1+26.3.jar` | 26.3 | 0.160.5+ |
+| `fileshare-1.1.0-Alpha1+26.4.jar` | 26.4, 26.4.1 | 0.169.5+ |
 
 Fabric Loader 0.20.1+ and Java 25 are required. The mod id is `sharefiles`, so remove any older `fileshare` jar before installing.
 
@@ -21,6 +21,7 @@ Fabric Loader 0.20.1+ and Java 25 are required. The mod id is `sharefiles`, so r
 | `/sharefiles tell <player> [file]` | Send an invite over private message. Without a file, the newest share is used |
 | `/sharefiles get <code> [dir]` | Download by code. Defaults to `.minecraft/sharefiles` |
 | `/sharefiles list` | Queue, newest entry on top |
+| `/sharefiles ui` | Open the in-game panel: shares, downloads, approval requests, and file/folder pickers |
 | `/sharefiles allow <player> <file>` | Let that player download this file |
 | `/sharefiles deny <player> <file>` | Block that player from this file |
 | `/sharefiles pause <player> in:<file>` | Pause one download, the `.part` is kept |
@@ -32,6 +33,16 @@ Fabric Loader 0.20.1+ and Java 25 are required. The mod id is `sharefiles`, so r
 | `/sharefiles ip <address>` / `ip auto` | Pin or release the advertised address |
 
 Paths may start with `~/` or be relative to `.minecraft`. A space in a file name is written as `_`. One file can be up to 10 GB. An unknown code answers with a red bold `Invalid share code.`
+
+## In-game panel
+
+`/sharefiles ui` opens a panel with three rail tabs. Every action below is also available from the chat commands above; the panel is a shortcut, not a separate mode.
+
+- **Share** — files you are publishing, each with its code and path. `Code` copies the code to the clipboard; `Stop` unpublishes it. The `+` opens a file picker that publishes the chosen file.
+- **Get** — your download queue, with name, owner and a progress bar. `Pause`/`Resume` hold or continue a job, `Cancel` drops it and deletes the `.part`. The `+` opens a code entry box; `Folder` in that box opens a folder picker to set the download directory.
+- **Requests** — incoming approval asks, one per row. `Agree` lets the player download, `Deny` blocks them and cuts any ongoing transfer.
+
+The pickers behave like a file explorer: folders and files are listed in the current directory, `Up` goes to the parent, `Cancel` leaves without changing anything. In folder-picker mode only directories are listed, and `OK` keeps the current folder.
 
 ## Approving a download
 

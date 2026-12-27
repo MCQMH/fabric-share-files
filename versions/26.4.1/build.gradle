@@ -2,7 +2,7 @@ plugins {
     id 'net.fabricmc.fabric-loom' version '1.19.7'
 }
 
-version = '1.0.3+26.4'
+version = '1.1.0-Alpha1+26.4'
 group = 'com.mcqmh'
 
 base {
@@ -22,7 +22,10 @@ dependencies {
 sourceSets {
     main {
         java {
-            srcDirs = ['../../common/java', '../../compat/g26/java']
+            srcDirs = ['../../common/java', '../../compat/g26/java', '../../compat/g264ui/java']
+        }
+        resources {
+            srcDirs += '../../common/resources'
         }
     }
 }

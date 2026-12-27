@@ -48,6 +48,7 @@ public final class TransferClient {
         volatile boolean pause;
         volatile boolean cancel;
         volatile long written;
+        volatile long total;
 
         Handle(String name, ShareCode.Info info, Path dir, String owner) {
             this.name = name;
@@ -183,6 +184,33 @@ public final class TransferClient {
             }
         }
         return list;
+    }
+
+    public static final class Snapshot {
+        public final String name;
+        public final String owner;
+        public final long written;
+        public final long total;
+        public final boolean held;
+
+        public Snapshot(String name, String owner, long written, long total, boolean held) {
+            this.name = name;
+            this.owner = owner;
+            this.written = written;
+            this.total = total;
+            this.held = held;
+        }
+    }
+
+    public static java.util.List<Snapshot> snapshots() {
+        java.util.List<Snapshot> out = new java.util.ArrayList<>();
+        for (Handle handle : ACTIVE.values()) {
+            out.add(new Snapshot(handle.name, handle.owner, handle.written, handle.total, false));
+        }
+        for (Handle handle : HELD.values()) {
+            out.add(new Snapshot(handle.name, handle.owner, handle.written, handle.total, true));
+        }
+        return out;
     }
 
     private static boolean hit(Handle handle, String player, String file) {
@@ -331,6 +359,7 @@ public final class TransferClient {
             }
             Handle handle = new Handle(name, info, dir, owner);
             handle.written = offset;
+            handle.total = total;
             ACTIVE.put(name, handle);
             item.getting = true;
             long written = offset;

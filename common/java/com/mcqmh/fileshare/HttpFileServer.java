@@ -190,6 +190,7 @@ public final class HttpFileServer {
                 }
                 boolean fresh = Approval.pending(entry.id, who);
                 if (fresh) {
+                    Pending.add(entry.id, requester);
                     prompt(who, entry);
                 }
                 exchange.getResponseHeaders().add("X-File-Name", URLEncoder.encode(entry.name(), StandardCharsets.UTF_8));
